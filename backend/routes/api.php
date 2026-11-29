@@ -35,6 +35,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/noticias', [NoticiaController::class, 'store']);
         Route::put('/noticias/{id}', [NoticiaController::class, 'update']);
         Route::delete('/noticias/{id}', [NoticiaController::class, 'destroy']);
+
+        Route::post('/docentes', [DocenteController::class, 'store']);
+        Route::put('/docentes/{id}', [DocenteController::class, 'update']);
+        Route::delete('/docentes/{id}', [DocenteController::class, 'destroy']);
     });
 
     // Rutas exclusivas para rol admin
