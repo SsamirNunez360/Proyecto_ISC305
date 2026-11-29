@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreNoticiaRequest;
+use App\Http\Requests\UpdateNoticiaRequest;
 use App\Models\Noticia;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -56,5 +57,41 @@ class NoticiaController extends Controller
             'message' => 'Noticia creada exitosamente.',
             'data' => $noticia,
         ], 201);
+    }
+
+    public function update(UpdateNoticiaRequest $request, int|string $id): JsonResponse
+    {
+        $noticia = Noticia::find($id);
+
+        if (! $noticia) {
+            return response()->json([
+                'message' => 'Noticia no encontrada.',
+            ], 404);
+        }
+
+        $noticia->update($request->validated());
+        $noticia->load('user:id,name');
+
+        return response()->json([
+            'message' => 'Noticia actualizada exitosamente.',
+            'data' => $noticia,
+        ], 200);
+    }
+
+    public function destroy(int|string $id): JsonResponse
+    {
+        $noticia = Noticia::find($id);
+
+        if (! $noticia) {
+            return response()->json([
+                'message' => 'Noticia no encontrada.',
+            ], 404);
+        }
+
+        $noticia->delete();
+
+        return response()->json([
+            'message' => 'Noticia eliminada exitosamente.',
+        ], 200);
     }
 }

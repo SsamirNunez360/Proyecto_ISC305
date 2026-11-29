@@ -33,6 +33,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Rutas exclusivas para administradores y editores
     Route::middleware('rol:admin,editor')->group(function () {
         Route::post('/noticias', [NoticiaController::class, 'store']);
+        Route::put('/noticias/{id}', [NoticiaController::class, 'update']);
+        Route::delete('/noticias/{id}', [NoticiaController::class, 'destroy']);
     });
 
     // Rutas exclusivas para rol admin
