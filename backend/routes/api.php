@@ -32,7 +32,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Rutas exclusivas para administradores y editores
     Route::middleware('rol:admin,editor')->group(function () {
-        // Los endpoints CRUD de contenido se agregarán en los siguientes commits
+        Route::post('/noticias', [NoticiaController::class, 'store']);
     });
 
     // Rutas exclusivas para rol admin

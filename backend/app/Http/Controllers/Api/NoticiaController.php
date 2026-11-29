@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreNoticiaRequest;
 use App\Models\Noticia;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -41,5 +42,19 @@ class NoticiaController extends Controller
         return response()->json([
             'data' => $noticia,
         ], 200);
+    }
+
+    public function store(StoreNoticiaRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+        $data['user_id'] = $request->user()->id;
+
+        $noticia = Noticia::create($data);
+        $noticia->load('user:id,name');
+
+        return response()->json([
+            'message' => 'Noticia creada exitosamente.',
+            'data' => $noticia,
+        ], 201);
     }
 }
