@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DocenteController;
 use App\Http\Controllers\Api\EventoController;
 use App\Http\Controllers\Api\NoticiaController;
+use App\Http\Controllers\Api\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 // Rutas de autenticación
@@ -28,4 +29,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/user', [AuthController::class, 'me']);
+
+    // Rutas exclusivas para administradores y editores
+    Route::middleware('rol:admin,editor')->group(function () {
+        // Los endpoints CRUD de contenido se agregarán en los siguientes commits
+    });
+
+    // Rutas exclusivas para rol admin
+    Route::middleware('rol:admin')->group(function () {
+        Route::get('/usuarios', [UsuarioController::class, 'index']);
+        Route::get('/roles', [UsuarioController::class, 'roles']);
+    });
 });
