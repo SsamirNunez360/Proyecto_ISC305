@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DocenteController;
 use App\Http\Controllers\Api\EventoController;
 use App\Http\Controllers\Api\NoticiaController;
+use App\Http\Controllers\Api\PapeleraController;
 use App\Http\Controllers\Api\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
@@ -53,5 +54,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('rol:admin')->group(function () {
         Route::get('/usuarios', [UsuarioController::class, 'index']);
         Route::get('/roles', [UsuarioController::class, 'roles']);
+
+        // Papelera y restauración
+        Route::get('/papelera/{modulo}', [PapeleraController::class, 'index']);
+        Route::post('/papelera/{modulo}/{id}/restaurar', [PapeleraController::class, 'restore']);
     });
 });
