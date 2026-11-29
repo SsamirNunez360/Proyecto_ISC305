@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreEventoRequest;
+use App\Http\Requests\UpdateEventoRequest;
 use App\Models\Evento;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -36,6 +38,56 @@ class EventoController extends Controller
 
         return response()->json([
             'data' => $evento,
+        ], 200);
+    }
+
+    public function store(StoreEventoRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+        $data['user_id'] = $request->user()->id;
+
+        $evento = Evento::create($data);
+        $evento->load('user:id,name');
+
+        return response()->json([
+            'message' => 'Evento creado exitosamente.',
+            'data' => $evento,
+        ], 201);
+    }
+
+    public function update(UpdateEventoRequest $request, int|string $id): JsonResponse
+    {
+        $evento = Evento::find($id);
+
+        if (! $evento) {
+            return response()->json([
+                'message' => 'Evento no encontrado.',
+            ], 404);
+        }
+
+        $evento->update($request->validated());
+        $evento->load('user:id,name');
+
+        return response()->json([
+            'message' => 'Evento actualizado exitosamente.',
+            'data' => $evento,
+        ], 200);
+    }
+
+    public function destroy(int|string $id): JsonResponse
+    {
+        $evento = Evento::find($id);
+
+        if (! $evento) {
+            return response()->json([
+                'message' => 'Evento no encontrado.',
+            ], 404);
+        }
+
+        $evento->delete();
+
+        return response()->json([
+            'message' => 'Evento eliminado exitosamente.',
         ], 200);
     }
 }
