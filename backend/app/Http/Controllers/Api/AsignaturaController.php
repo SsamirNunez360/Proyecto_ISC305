@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreAsignaturaRequest;
+use App\Http\Requests\UpdateAsignaturaRequest;
 use App\Models\Asignatura;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -44,6 +46,51 @@ class AsignaturaController extends Controller
 
         return response()->json([
             'data' => $asignatura,
+        ], 200);
+    }
+
+    public function store(StoreAsignaturaRequest $request): JsonResponse
+    {
+        $asignatura = Asignatura::create($request->validated());
+
+        return response()->json([
+            'message' => 'Asignatura creada exitosamente.',
+            'data' => $asignatura,
+        ], 201);
+    }
+
+    public function update(UpdateAsignaturaRequest $request, int|string $id): JsonResponse
+    {
+        $asignatura = Asignatura::find($id);
+
+        if (! $asignatura) {
+            return response()->json([
+                'message' => 'Asignatura no encontrada.',
+            ], 404);
+        }
+
+        $asignatura->update($request->validated());
+
+        return response()->json([
+            'message' => 'Asignatura actualizada exitosamente.',
+            'data' => $asignatura,
+        ], 200);
+    }
+
+    public function destroy(int|string $id): JsonResponse
+    {
+        $asignatura = Asignatura::find($id);
+
+        if (! $asignatura) {
+            return response()->json([
+                'message' => 'Asignatura no encontrada.',
+            ], 404);
+        }
+
+        $asignatura->delete();
+
+        return response()->json([
+            'message' => 'Asignatura eliminada exitosamente.',
         ], 200);
     }
 }
