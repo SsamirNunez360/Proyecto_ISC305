@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAsignaturaRequest;
 use App\Http\Requests\UpdateAsignaturaRequest;
 use App\Models\Asignatura;
+use App\Services\BitacoraService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -53,6 +54,8 @@ class AsignaturaController extends Controller
     {
         $asignatura = Asignatura::create($request->validated());
 
+        BitacoraService::registrar('CREAR', 'asignaturas', $asignatura->id, ['codigo' => $asignatura->codigo, 'nombre' => $asignatura->nombre], $request);
+
         return response()->json([
             'message' => 'Asignatura creada exitosamente.',
             'data' => $asignatura,
@@ -71,6 +74,8 @@ class AsignaturaController extends Controller
 
         $asignatura->update($request->validated());
 
+        BitacoraService::registrar('ACTUALIZAR', 'asignaturas', $asignatura->id, ['codigo' => $asignatura->codigo], $request);
+
         return response()->json([
             'message' => 'Asignatura actualizada exitosamente.',
             'data' => $asignatura,
@@ -88,6 +93,8 @@ class AsignaturaController extends Controller
         }
 
         $asignatura->delete();
+
+        BitacoraService::registrar('ELIMINAR_LOGICO', 'asignaturas', $asignatura->id, ['codigo' => $asignatura->codigo]);
 
         return response()->json([
             'message' => 'Asignatura eliminada exitosamente.',

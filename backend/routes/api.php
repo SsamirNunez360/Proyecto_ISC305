@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AsignaturaController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BitacoraController;
 use App\Http\Controllers\Api\DocenteController;
 use App\Http\Controllers\Api\EventoController;
 use App\Http\Controllers\Api\NoticiaController;
@@ -58,5 +59,9 @@ Route::middleware('auth:sanctum')->group(function () {
         // Papelera y restauración
         Route::get('/papelera/{modulo}', [PapeleraController::class, 'index']);
         Route::post('/papelera/{modulo}/{id}/restaurar', [PapeleraController::class, 'restore']);
+
+        // Auditoría
+        Route::get('/bitacoras', [BitacoraController::class, 'index']);
+        Route::get('/bitacora', [BitacoraController::class, 'index']);
     });
 });

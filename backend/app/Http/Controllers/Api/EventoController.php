@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventoRequest;
 use App\Http\Requests\UpdateEventoRequest;
 use App\Models\Evento;
+use App\Services\BitacoraService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -49,6 +50,8 @@ class EventoController extends Controller
         $evento = Evento::create($data);
         $evento->load('user:id,name');
 
+        BitacoraService::registrar('CREAR', 'eventos', $evento->id, ['titulo' => $evento->titulo], $request);
+
         return response()->json([
             'message' => 'Evento creado exitosamente.',
             'data' => $evento,
@@ -68,6 +71,8 @@ class EventoController extends Controller
         $evento->update($request->validated());
         $evento->load('user:id,name');
 
+        BitacoraService::registrar('ACTUALIZAR', 'eventos', $evento->id, ['titulo' => $evento->titulo], $request);
+
         return response()->json([
             'message' => 'Evento actualizado exitosamente.',
             'data' => $evento,
@@ -85,6 +90,8 @@ class EventoController extends Controller
         }
 
         $evento->delete();
+
+        BitacoraService::registrar('ELIMINAR_LOGICO', 'eventos', $evento->id, ['titulo' => $evento->titulo]);
 
         return response()->json([
             'message' => 'Evento eliminado exitosamente.',

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreNoticiaRequest;
 use App\Http\Requests\UpdateNoticiaRequest;
 use App\Models\Noticia;
+use App\Services\BitacoraService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -53,6 +54,8 @@ class NoticiaController extends Controller
         $noticia = Noticia::create($data);
         $noticia->load('user:id,name');
 
+        BitacoraService::registrar('CREAR', 'noticias', $noticia->id, ['titulo' => $noticia->titulo], $request);
+
         return response()->json([
             'message' => 'Noticia creada exitosamente.',
             'data' => $noticia,
@@ -72,6 +75,8 @@ class NoticiaController extends Controller
         $noticia->update($request->validated());
         $noticia->load('user:id,name');
 
+        BitacoraService::registrar('ACTUALIZAR', 'noticias', $noticia->id, ['titulo' => $noticia->titulo], $request);
+
         return response()->json([
             'message' => 'Noticia actualizada exitosamente.',
             'data' => $noticia,
@@ -89,6 +94,8 @@ class NoticiaController extends Controller
         }
 
         $noticia->delete();
+
+        BitacoraService::registrar('ELIMINAR_LOGICO', 'noticias', $noticia->id, ['titulo' => $noticia->titulo]);
 
         return response()->json([
             'message' => 'Noticia eliminada exitosamente.',

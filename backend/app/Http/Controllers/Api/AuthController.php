@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\BitacoraService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -26,6 +27,8 @@ class AuthController extends Controller
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;
+
+        BitacoraService::registrar('LOGIN', 'auth', $user->id, ['email' => $user->email], $request, $user);
 
         return response()->json([
             'message' => 'Inicio de sesión exitoso.',
@@ -58,7 +61,10 @@ class AuthController extends Controller
 
     public function logout(Request $request): JsonResponse
     {
-        $request->user()->currentAccessToken()?->delete();
+        $user = $request->user();
+        $user->currentAccessToken()?->delete();
+
+        BitacoraService::registrar('LOGOUT', 'auth', $user->id, ['email' => $user->email], $request, $user);
 
         return response()->json([
             'message' => 'Sesión cerrada exitosamente.',

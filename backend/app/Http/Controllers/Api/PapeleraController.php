@@ -7,6 +7,7 @@ use App\Models\Asignatura;
 use App\Models\Docente;
 use App\Models\Evento;
 use App\Models\Noticia;
+use App\Services\BitacoraService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 
@@ -77,6 +78,8 @@ class PapeleraController extends Controller
         }
 
         $registro->restore();
+
+        BitacoraService::registrar('RESTAURAR', $modulo, $registro->id, null, request());
 
         return response()->json([
             'message' => 'Registro restaurado exitosamente.',

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreDocenteRequest;
 use App\Http\Requests\UpdateDocenteRequest;
 use App\Models\Docente;
+use App\Services\BitacoraService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -49,6 +50,8 @@ class DocenteController extends Controller
     {
         $docente = Docente::create($request->validated());
 
+        BitacoraService::registrar('CREAR', 'docentes', $docente->id, ['nombre' => $docente->nombre, 'correo' => $docente->correo], $request);
+
         return response()->json([
             'message' => 'Docente creado exitosamente.',
             'data' => $docente,
@@ -67,6 +70,8 @@ class DocenteController extends Controller
 
         $docente->update($request->validated());
 
+        BitacoraService::registrar('ACTUALIZAR', 'docentes', $docente->id, ['nombre' => $docente->nombre], $request);
+
         return response()->json([
             'message' => 'Docente actualizado exitosamente.',
             'data' => $docente,
@@ -84,6 +89,8 @@ class DocenteController extends Controller
         }
 
         $docente->delete();
+
+        BitacoraService::registrar('ELIMINAR_LOGICO', 'docentes', $docente->id, ['nombre' => $docente->nombre]);
 
         return response()->json([
             'message' => 'Docente eliminado exitosamente.',
