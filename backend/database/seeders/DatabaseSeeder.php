@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,6 +14,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Los seeders con datos de prueba se configuran en el Commit 4
+        $this->call([
+            RolSeeder::class,
+            UserSeeder::class,
+            AsignaturaSeeder::class,
+            DocenteSeeder::class,
+            NoticiaSeeder::class,
+            EventoSeeder::class,
+            BitacoraSeeder::class,
+        ]);
     }
 }
