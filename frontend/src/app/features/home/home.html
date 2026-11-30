@@ -1,0 +1,122 @@
+<!-- ───── Hero ───── -->
+<section class="hero">
+  <div class="hero__inner">
+    <h2 class="hero__title">Bienvenido al Portal ISC</h2>
+    <p class="hero__subtitle">
+      Ingeniería en Sistemas de Computación · UNAH Campus Regional del Litoral Pacífico
+    </p>
+  </div>
+</section>
+
+<!-- ───── Noticias recientes ───── -->
+<section class="section section--noticias">
+  <div class="section__inner">
+    <h2 class="section__title">Noticias recientes</h2>
+
+    <!-- Cargando -->
+    @if (cargandoNoticias) {
+      <div class="skeleton-grid">
+        @for (_ of [1,2,3]; track $index) {
+          <div class="skeleton-card"></div>
+        }
+      </div>
+    }
+
+    <!-- Error -->
+    @if (errorNoticias) {
+      <p class="state-msg state-msg--error">
+        No se pudieron cargar las noticias. Intenta más tarde.
+      </p>
+    }
+
+    <!-- Lista -->
+    @if (!cargandoNoticias && !errorNoticias) {
+      @if (noticias.length === 0) {
+        <p class="state-msg">No hay noticias publicadas aún.</p>
+      } @else {
+        <div class="card-grid">
+          @for (noticia of noticias; track noticia.id) {
+            <article class="card" [class.card--destacada]="noticia.destacada">
+              @if (noticia.destacada) {
+                <span class="card__badge">Destacada</span>
+              }
+              <div class="card__img-wrap">
+                <img
+                  class="card__img"
+                  [src]="noticia.imagen_url || 'assets/logos/logo-isc.png'"
+                  [alt]="noticia.titulo"
+                  (error)="imagenFallback($event)"
+                />
+              </div>
+              <div class="card__body">
+                <span class="card__cat">{{ noticia.categoria }}</span>
+                <h3 class="card__title">{{ noticia.titulo }}</h3>
+                <p class="card__text">{{ noticia.resumen }}</p>
+              </div>
+              <div class="card__footer">
+                <time class="card__date">
+                  {{ noticia.fecha_publicacion | date:'d MMM yyyy':'':'es' }}
+                </time>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    }
+  </div>
+</section>
+
+<!-- ───── Próximos eventos ───── -->
+<section class="section section--eventos">
+  <div class="section__inner">
+    <h2 class="section__title">Próximos eventos</h2>
+
+    @if (cargandoEventos) {
+      <div class="skeleton-grid skeleton-grid--eventos">
+        @for (_ of [1,2]; track $index) {
+          <div class="skeleton-card skeleton-card--evento"></div>
+        }
+      </div>
+    }
+
+    @if (errorEventos) {
+      <p class="state-msg state-msg--error">
+        No se pudieron cargar los eventos. Intenta más tarde.
+      </p>
+    }
+
+    @if (!cargandoEventos && !errorEventos) {
+      @if (eventos.length === 0) {
+        <p class="state-msg">No hay eventos próximos registrados.</p>
+      } @else {
+        <div class="evento-grid">
+          @for (evento of eventos; track evento.id) {
+            <article class="evento-card">
+              <div class="evento-card__fecha-bloque">
+                <span class="evento-card__dia">
+                  {{ evento.fecha | date:'d':'':'es' }}
+                </span>
+                <span class="evento-card__mes">
+                  {{ evento.fecha | date:'MMM':'':'es' | uppercase }}
+                </span>
+              </div>
+              <div class="evento-card__info">
+                <span class="card__cat">{{ evento.categoria }}</span>
+                <h3 class="evento-card__title">{{ evento.titulo }}</h3>
+                <p class="evento-card__desc">{{ evento.descripcion }}</p>
+                <div class="evento-card__meta">
+                  @if (evento.hora) {
+                    <span>🕐 {{ evento.hora }}</span>
+                  }
+                  @if (evento.lugar) {
+                    <span>📍 {{ evento.lugar }}</span>
+                  }
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,322 @@
+@use 'tokens' as *;
+
+// ── Hero ─────────────────────────────────────────────────────────────────────
+.hero {
+  background: linear-gradient(135deg, $navy 0%, $navy-deep 100%);
+  padding: $space-6 $space-4;
+  text-align: center;
+
+  &__inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-family: $font-base;
+    font-size: 2rem;
+    font-weight: 800;
+    color: $gold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: $space-2;
+  }
+
+  &__subtitle {
+    font-family: $font-base;
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// ── Secciones ─────────────────────────────────────────────────────────────────
+.section {
+  padding: $space-5 $space-4;
+
+  &--noticias {
+    background-color: $surface;
+  }
+
+  &--eventos {
+    background-color: $bg;
+  }
+
+  &__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-family: $font-base;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $navy-deep;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: $space-4;
+    padding-bottom: $space-2;
+    border-bottom: 3px solid $gold;
+    display: inline-block;
+  }
+}
+
+// ── Estados (cargando / error / vacío) ────────────────────────────────────────
+.state-msg {
+  color: $ink-soft;
+  font-family: $font-base;
+  font-size: 0.95rem;
+  padding: $space-4;
+  text-align: center;
+
+  &--error {
+    color: $danger;
+  }
+}
+
+// ── Skeleton ──────────────────────────────────────────────────────────────────
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-4;
+
+  &--eventos {
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  }
+}
+
+.skeleton-card {
+  background: linear-gradient(90deg, $line 25%, darken($line, 4%) 50%, $line 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: $radius;
+  height: 240px;
+
+  &--evento {
+    height: 120px;
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ── Tarjetas de noticias ──────────────────────────────────────────────────────
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-4;
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+
+  &:hover {
+    box-shadow: 0 6px 24px rgba($navy, 0.12);
+    transform: translateY(-2px);
+  }
+
+  &--destacada {
+    border-color: $gold;
+    box-shadow: 0 0 0 2px rgba($gold, 0.4);
+  }
+
+  &__badge {
+    position: absolute;
+    top: $space-2;
+    right: $space-2;
+    background: $gold;
+    color: $navy-deep;
+    font-family: $font-base;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px $space-2;
+    border-radius: $radius;
+  }
+
+  &__img-wrap {
+    height: 160px;
+    overflow: hidden;
+    background: $bg;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+
+    .card:hover & {
+      transform: scale(1.04);
+    }
+  }
+
+  &__body {
+    padding: $space-3;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__cat {
+    font-family: $font-base;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: $steel;
+  }
+
+  &__title {
+    font-family: $font-base;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $navy-deep;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__text {
+    font-family: $font-base;
+    font-size: 0.82rem;
+    color: $ink-soft;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  &__footer {
+    padding: $space-2 $space-3;
+    border-top: 1px solid $line;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__date {
+    font-family: $font-base;
+    font-size: 0.72rem;
+    color: $ink-soft;
+  }
+}
+
+// ── Tarjetas de eventos ───────────────────────────────────────────────────────
+.evento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: $space-3;
+}
+
+.evento-card {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  display: flex;
+  gap: $space-3;
+  padding: $space-3;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba($navy, 0.1);
+  }
+
+  &__fecha-bloque {
+    min-width: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: $navy;
+    border-radius: $radius;
+    padding: $space-2;
+    color: $surface;
+    text-align: center;
+  }
+
+  &__dia {
+    font-family: $font-base;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: $gold;
+    line-height: 1;
+  }
+
+  &__mes {
+    font-family: $font-base;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 2px;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    flex: 1;
+  }
+
+  &__title {
+    font-family: $font-base;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $navy-deep;
+    line-height: 1.3;
+  }
+
+  &__desc {
+    font-family: $font-base;
+    font-size: 0.82rem;
+    color: $ink-soft;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-top: $space-1;
+    font-family: $font-base;
+    font-size: 0.75rem;
+    color: $ink-soft;
+  }
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .hero {
+    padding: $space-5 $space-3;
+
+    &__title {
+      font-size: 1.4rem;
+    }
+  }
+
+  .section {
+    padding: $space-4 $space-3;
+  }
+
+  .evento-grid {
+    grid-template-columns: 1fr;
+  }
+}
