@@ -1,1 +1,47 @@
 /* You can add global styles to this file, and also import other style files */
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: $font-base;
+  font-size: 1rem;
+  color: $ink;
+  background-color: $bg;
+  line-height: 1.5;
+}
+
+a {
+  color: $steel;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+

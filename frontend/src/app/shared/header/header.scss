@@ -1,0 +1,110 @@
+@use 'tokens' as *;
+
+.site-header {
+  background-color: $surface;
+  border-bottom: 3px solid $navy;
+  padding: $space-3 $space-4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: $space-3;
+  }
+
+  &__logo-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__logo {
+    object-fit: contain;
+
+    &--unah {
+      height: 72px;
+      width: auto;
+    }
+
+    &--isc {
+      height: 64px;
+      width: auto;
+    }
+
+    &--campus {
+      height: 72px;
+      width: auto;
+    }
+  }
+
+  &__center {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    text-align: center;
+    flex: 1;
+    justify-content: center;
+  }
+
+  &__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__university {
+    font-family: $font-base;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $navy-deep;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__campus {
+    font-family: $font-base;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: $ink-soft;
+  }
+
+  &__career {
+    font-family: $font-base;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $steel;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .site-header {
+    padding: $space-2 $space-3;
+
+    &__inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: $space-2;
+    }
+
+    &__logo--unah,
+    &__logo--campus {
+      height: 52px;
+    }
+
+    &__logo--isc {
+      height: 48px;
+    }
+
+    &__university {
+      font-size: 0.75rem;
+    }
+
+    &__campus,
+    &__career {
+      font-size: 0.7rem;
+    }
+  }
+}

@@ -1,0 +1,67 @@
+@use 'tokens' as *;
+
+.site-footer {
+  background-color: $navy-deep;
+  padding: $space-3 $space-4;
+  margin-top: auto;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: $space-3;
+  }
+
+  &__logos {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  &__name {
+    font-family: $font-base;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $gold;
+  }
+
+  &__copy {
+    font-family: $font-base;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.65);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: $space-3;
+
+    &__inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    &__info {
+      align-items: center;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+// ============================================================
+// Tokens de diseño — Sitio ISC UNAH-CURLP (Campus Choluteca)
+// Estilo alineado con el portal de registro de la UNAH
+// (registro.unah.edu.hn): encabezado blanco, banda azul marino con
+// título amarillo, botones azul acero y amarillo, bloques de color.
+// Uso en Angular: @use 'tokens' as *;  (src/styles/_tokens.scss)
+// Los valores hex se estimaron a ojo desde una captura; ajústalos
+// si la coordinación entrega una guía de marca oficial.
+// ============================================================
+
+// --- Colores del portal UNAH --------------------------------
+$navy:      #2b3a67;  // banda de título
+$navy-deep: #12296b;  // bloques destacados y pie de página
+$steel:     #3f5f94;  // botones principales
+$teal:      #4d9ab5;  // bloque secundario
+$gold:      #f6c244;  // títulos sobre azul y botón secundario
+$maroon:    #98192f;  // vino del escudo UNAH (solo etiquetas oficiales)
+
+// --- Colores de la carrera (logo ISC) ------------------------
+$isc-blue: #1e56a8;   // úsalo en gráficos o insignias de la carrera
+
+// --- Neutros ------------------------------------------------
+$ink:       #434343;  // texto principal
+$ink-soft:  #6f7480;  // texto secundario
+$line:      #e3e6ee;  // bordes y divisores
+$surface:   #ffffff;
+$bg:        #f7f8fa;  // fondo de bienvenida y secciones alternas
+$bar:       #f3f3f3;  // barra de navegación secundaria
+
+// --- Estados (paneles administrativos) ----------------------
+$ok:     #1f7a4d;
+$warn:   #b7791f;
+$danger: #b42318;
+
+// --- Tipografía ---------------------------------------------
+// Montserrat en todo el sitio: 800 para títulos en mayúsculas,
+// 700 para encabezados, 500 para navegación, 400 para texto.
+$font-base: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+
+// --- Espaciado y radios -------------------------------------
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 16px;
+$space-4: 24px;
+$space-5: 40px;
+$space-6: 72px;
+
+$radius: 8px;
+
+// --- Variables CSS (para usar también desde componentes) ----
+:root {
+  --navy: #{$navy};
+  --navy-deep: #{$navy-deep};
+  --steel: #{$steel};
+  --teal: #{$teal};
+  --gold: #{$gold};
+  --maroon: #{$maroon};
+  --ink: #{$ink};
+  --ink-soft: #{$ink-soft};
+  --line: #{$line};
+  --bg: #{$bg};
+}
+
+// --- Reglas de uso ------------------------------------------
+// - Título de página: texto $gold, mayúsculas, peso 800, sobre $navy.
+// - Botón principal: fondo $steel, texto blanco. Secundario: $gold con texto oscuro.
+// - No uses $gold como color de texto sobre fondo blanco.
+// - Texto blanco sobre $steel, $navy, $navy-deep y $teal es legible (grande o en negrita en $teal).
