@@ -1,0 +1,882 @@
+{
+  "info": {
+    "name": "Proyecto ISC-305 API (UNAH Campus Choluteca)",
+    "description": "Colección completa de endpoints RESTful para el proyecto final de Programación Web ISC-305.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Autenticación",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@unah.edu.hn\",\n  \"password\": \"Admin123*\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": ["{{base_url}}"],
+              "path": ["login"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Login Exitoso",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Inicio de sesión exitoso.\",\n  \"access_token\": \"1|example_token...\",\n  \"token_type\": \"Bearer\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Administrador ISC\",\n    \"email\": \"admin@unah.edu.hn\",\n    \"rol_id\": 1,\n    \"rol\": \"admin\"\n  }\n}"
+            },
+            {
+              "name": "401 Unauthorized - Credenciales Incorrectas",
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Credenciales incorrectas.\"\n}"
+            },
+            {
+              "name": "422 Unprocessable Entity - Validación",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"The email field is required. (and 1 more error)\",\n  \"errors\": {\n    \"email\": [\"The email field is required.\"],\n    \"password\": [\"The password field is required.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Usuario Autenticado (/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": ["{{base_url}}"],
+              "path": ["me"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Datos de Usuario",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Administrador ISC\",\n    \"email\": \"admin@unah.edu.hn\",\n    \"rol_id\": 1,\n    \"rol\": \"admin\"\n  }\n}"
+            },
+            {
+              "name": "401 Unauthorized - Sin Token",
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": ["{{base_url}}"],
+              "path": ["logout"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Sesión Cerrada",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Sesión cerrada exitosamente.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Asignaturas",
+      "item": [
+        {
+          "name": "Listar Asignaturas (Público)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/asignaturas",
+              "host": ["{{base_url}}"],
+              "path": ["asignaturas"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de Asignaturas",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"codigo\": \"MM-110\",\n      \"nombre\": \"Matemática I\",\n      \"uv\": 5,\n      \"periodo\": \"Período I\",\n      \"requisitos\": \"Ninguno\",\n      \"descripcion\": \"Fundamentos de álgebra y trigonometría.\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ver Asignatura por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/asignaturas/1",
+              "host": ["{{base_url}}"],
+              "path": ["asignaturas", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detalle de Asignatura",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"codigo\": \"MM-110\",\n    \"nombre\": \"Matemática I\",\n    \"uv\": 5,\n    \"periodo\": \"Período I\",\n    \"requisitos\": \"Ninguno\"\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Asignatura No Encontrada",
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Asignatura no encontrada.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Asignatura",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"IS-900\",\n  \"nombre\": \"Computación Cuántica\",\n  \"uv\": 4,\n  \"periodo\": \"Período VII\",\n  \"requisitos\": \"IS-612\",\n  \"descripcion\": \"Principios de computación y algoritmos cuánticos.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/asignaturas",
+              "host": ["{{base_url}}"],
+              "path": ["asignaturas"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Asignatura Creada",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Asignatura creada exitosamente.\",\n  \"data\": {\n    \"id\": 24,\n    \"codigo\": \"IS-900\",\n    \"nombre\": \"Computación Cuántica\",\n    \"uv\": 4,\n    \"periodo\": \"Período VII\"\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable Entity - Código Duplicado",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"The codigo has already been taken.\",\n  \"errors\": {\n    \"codigo\": [\"The codigo has already been taken.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actualizar Asignatura",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"IS-900\",\n  \"nombre\": \"Computación Cuántica Avanzada\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/asignaturas/24",
+              "host": ["{{base_url}}"],
+              "path": ["asignaturas", "24"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Asignatura Actualizada",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Asignatura actualizada exitosamente.\",\n  \"data\": {\n    \"id\": 24,\n    \"codigo\": \"IS-900\",\n    \"nombre\": \"Computación Cuántica Avanzada\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar Asignatura (Borrado Lógico)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asignaturas/24",
+              "host": ["{{base_url}}"],
+              "path": ["asignaturas", "24"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Eliminación Lógica Exitosa",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Asignatura eliminada exitosamente.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Docentes",
+      "item": [
+        {
+          "name": "Listar Docentes (Público)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/docentes",
+              "host": ["{{base_url}}"],
+              "path": ["docentes"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de Docentes",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"nombre\": \"Ing. Franklin Gómez\",\n      \"correo\": \"franklin.gomez@unah.edu.hn\",\n      \"titulo\": \"Máster en Tecnologías de la Información · Coordinador de Carrera\",\n      \"cubiculo\": \"Coordinación ISC, Edificio Académico\",\n      \"horario_atencion\": \"Lunes a Jueves 08:00 - 12:00\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ver Docente por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/docentes/1",
+              "host": ["{{base_url}}"],
+              "path": ["docentes", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detalle de Docente",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"nombre\": \"Ing. Franklin Gómez\",\n    \"correo\": \"franklin.gomez@unah.edu.hn\"\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Docente No Encontrado",
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Docente no encontrado.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Docente",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ing. Mario Castillo\",\n  \"correo\": \"mario.castillo@unah.edu.hn\",\n  \"titulo\": \"Máster en Auditoría de Sistemas\",\n  \"cubiculo\": \"Cubículo 7, Edificio 2\",\n  \"horario_atencion\": \"Lunes a Miércoles 09:00 - 12:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/docentes",
+              "host": ["{{base_url}}"],
+              "path": ["docentes"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Docente Registrado",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Docente creado exitosamente.\",\n  \"data\": {\n    \"id\": 6,\n    \"nombre\": \"Ing. Mario Castillo\",\n    \"correo\": \"mario.castillo@unah.edu.hn\"\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable Entity - Correo Duplicado",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"The correo has already been taken.\",\n  \"errors\": {\n    \"correo\": [\"The correo has already been taken.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actualizar Docente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ing. Mario Castillo Soto\",\n  \"correo\": \"mario.castillo@unah.edu.hn\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/docentes/6",
+              "host": ["{{base_url}}"],
+              "path": ["docentes", "6"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Docente Actualizado",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Docente actualizado exitosamente.\",\n  \"data\": {\n    \"id\": 6,\n    \"nombre\": \"Ing. Mario Castillo Soto\",\n    \"correo\": \"mario.castillo@unah.edu.hn\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar Docente (Borrado Lógico)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/docentes/6",
+              "host": ["{{base_url}}"],
+              "path": ["docentes", "6"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Borrado Lógico Exitoso",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Docente eliminado exitosamente.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Noticias",
+      "item": [
+        {
+          "name": "Listar Noticias (Público)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/noticias",
+              "host": ["{{base_url}}"],
+              "path": ["noticias"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de Noticias",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"titulo\": \"Convocatoria a Elecciones de la Asociación de Estudiantes de Sistemas\",\n      \"categoria\": \"Asociación\",\n      \"destacada\": true,\n      \"fecha_publicacion\": \"2026-11-20\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ver Noticia por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/noticias/1",
+              "host": ["{{base_url}}"],
+              "path": ["noticias", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detalle de Noticia",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"titulo\": \"Convocatoria a Elecciones...\",\n    \"contenido\": \"La Asociación de Estudiantes...\",\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Editor ASEIS\"\n    }\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Noticia No Encontrada",
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Noticia no encontrada.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Noticia",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Inauguración de Laboratorio de Redes CISCO\",\n  \"resumen\": \"Nuevo equipamiento de routers y switches para prácticas estudiantiles.\",\n  \"contenido\": \"Con gran entusiasmo se inauguró el moderno laboratorio equipado con tecnología de última generación...\",\n  \"categoria\": \"Coordinación\",\n  \"destacada\": true,\n  \"fecha_publicacion\": \"2026-12-01\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/noticias",
+              "host": ["{{base_url}}"],
+              "path": ["noticias"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Noticia Publicada",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Noticia creada exitosamente.\",\n  \"data\": {\n    \"id\": 4,\n    \"titulo\": \"Inauguración de Laboratorio de Redes CISCO\",\n    \"categoria\": \"Coordinación\",\n    \"user_id\": 2\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable Entity - Validación",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"The categoria field must be one of: Asociación, Coordinación, Evento, Académico, General.\",\n  \"errors\": {\n    \"categoria\": [\"The selected categoria is invalid.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actualizar Noticia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Inauguración de Laboratorio de Redes CISCO (Confirmada)\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/noticias/4",
+              "host": ["{{base_url}}"],
+              "path": ["noticias", "4"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Noticia Actualizada",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Noticia actualizada exitosamente.\",\n  \"data\": {\n    \"id\": 4,\n    \"titulo\": \"Inauguración de Laboratorio de Redes CISCO (Confirmada)\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar Noticia (Borrado Lógico)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/noticias/4",
+              "host": ["{{base_url}}"],
+              "path": ["noticias", "4"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Borrado Lógico Exitoso",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Noticia eliminada exitosamente.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Eventos",
+      "item": [
+        {
+          "name": "Listar Eventos (Público)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/eventos",
+              "host": ["{{base_url}}"],
+              "path": ["eventos"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de Eventos",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"titulo\": \"Taller de Angular Avanzado y SSR\",\n      \"fecha\": \"2026-12-05\",\n      \"hora\": \"10:00:00\",\n      \"lugar\": \"Laboratorio de Cómputo 2, Campus Choluteca\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ver Evento por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/eventos/1",
+              "host": ["{{base_url}}"],
+              "path": ["eventos", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detalle de Evento",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"titulo\": \"Taller de Angular Avanzado y SSR\",\n    \"descripcion\": \"Aprende el uso de Signals...\"\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Evento No Encontrado",
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Evento no encontrado.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Evento",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Webinar de Arquitectura Limpia en Laravel\",\n  \"descripcion\": \"Buenas prácticas para estructuración de software empresarial.\",\n  \"fecha\": \"2026-12-15\",\n  \"hora\": \"18:00:00\",\n  \"lugar\": \"Modalidad Virtual (Zoom)\",\n  \"categoria\": \"Webinar\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/eventos",
+              "host": ["{{base_url}}"],
+              "path": ["eventos"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Evento Creado",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Evento creado exitosamente.\",\n  \"data\": {\n    \"id\": 4,\n    \"titulo\": \"Webinar de Arquitectura Limpia en Laravel\",\n    \"fecha\": \"2026-12-15\"\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable Entity - Validación",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"The fecha field must be a valid date.\",\n  \"errors\": {\n    \"fecha\": [\"The fecha field must be a valid date.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actualizar Evento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hora\": \"19:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/eventos/4",
+              "host": ["{{base_url}}"],
+              "path": ["eventos", "4"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Evento Actualizado",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Evento actualizado exitosamente.\",\n  \"data\": {\n    \"id\": 4,\n    \"hora\": \"19:00:00\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar Evento (Borrado Lógico)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{editor_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/eventos/4",
+              "host": ["{{base_url}}"],
+              "path": ["eventos", "4"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Borrado Lógico Exitoso",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Evento eliminado exitosamente.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Papelera y Restauración (Admin)",
+      "item": [
+        {
+          "name": "Listar Papelera de un Módulo",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/papelera/noticias",
+              "host": ["{{base_url}}"],
+              "path": ["papelera", "noticias"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Registros en Papelera",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"modulo\": \"noticias\",\n  \"total\": 1,\n  \"data\": [\n    {\n      \"id\": 4,\n      \"titulo\": \"Noticia eliminada\",\n      \"deleted_at\": \"2026-11-29T15:00:00.000000Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "403 Forbidden - Editor Sin Permiso",
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"No tienes permisos para acceder a este recurso.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Restaurar Registro",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/papelera/noticias/4/restaurar",
+              "host": ["{{base_url}}"],
+              "path": ["papelera", "noticias", "4", "restaurar"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Registro Restaurado",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Registro restaurado exitosamente.\",\n  \"data\": {\n    \"id\": 4,\n    \"titulo\": \"Noticia restaurada\",\n    \"deleted_at\": null\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - No está en Papelera",
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"El registro no se encuentra en la papelera.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Bitácora de Auditoría (Admin)",
+      "item": [
+        {
+          "name": "Listar Registros de Auditoría",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/bitacoras?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["bitacoras"],
+              "query": [{ "key": "per_page", "value": "15" }]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Bitácora de Auditoría",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"current_page\": 1,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"usuario\": \"Administrador ISC (admin@unah.edu.hn)\",\n      \"accion\": \"LOGIN\",\n      \"modulo\": \"auth\",\n      \"ip\": \"127.0.0.1\",\n      \"created_at\": \"2026-11-29T15:30:00.000000Z\"\n    }\n  ],\n  \"total\": 1\n}"
+            },
+            {
+              "name": "403 Forbidden - Editor Sin Acceso",
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"No tienes permisos para acceder a este recurso.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Usuarios y Roles (Admin)",
+      "item": [
+        {
+          "name": "Listar Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": ["{{base_url}}"],
+              "path": ["usuarios"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de Usuarios",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Administrador ISC\",\n      \"email\": \"admin@unah.edu.hn\",\n      \"rol\": {\n        \"id\": 1,\n        \"nombre\": \"admin\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listar Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles",
+              "host": ["{{base_url}}"],
+              "path": ["roles"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de Roles",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"nombre\": \"admin\",\n      \"descripcion\": \"Administrador con acceso completo\"\n    },\n    {\n      \"id\": 2,\n      \"nombre\": \"editor\",\n      \"descripcion\": \"Editor de contenido\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
