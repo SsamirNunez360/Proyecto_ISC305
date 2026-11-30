@@ -1,12 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { ApiService } from '../../core/services/api.service';
 import { Noticia, Evento } from '../../core/models/models';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, DatePipe, RouterLink],
+  imports: [CommonModule, DatePipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

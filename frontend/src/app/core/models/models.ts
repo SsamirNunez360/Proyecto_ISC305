@@ -75,10 +75,17 @@ export interface AuthUser {
   id: number;
   name: string;
   email: string;
+  rol_id: number;
   rol: string;
 }
 
 export interface LoginResponse {
-  token: string;
+  message: string;
+  access_token: string;
+  token_type: string;
+  user: AuthUser;
+}
+
+export interface MeResponse {
   user: AuthUser;
 }

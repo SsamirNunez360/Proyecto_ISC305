@@ -1,5 +1,6 @@
 <header class="site-header">
   <div class="site-header__inner">
+    <!-- Logo UNAH -->
     <a class="site-header__logo-link" href="https://www.unah.edu.hn" target="_blank" rel="noopener noreferrer">
       <img
         class="site-header__logo site-header__logo--unah"
@@ -8,6 +9,7 @@
       />
     </a>
 
+    <!-- Centro: logo ISC + títulos -->
     <div class="site-header__center">
       <img
         class="site-header__logo site-header__logo--isc"
@@ -21,10 +23,26 @@
       </div>
     </div>
 
-    <img
-      class="site-header__logo site-header__logo--campus"
-      src="assets/logos/logo-campus-choluteca.png"
-      alt="CURLP — Campus Choluteca"
-    />
+    <!-- Logo campus + botón sesión -->
+    <div class="site-header__right">
+      <img
+        class="site-header__logo site-header__logo--campus"
+        src="assets/logos/logo-campus-choluteca.png"
+        alt="CURLP — Campus Choluteca"
+      />
+
+      <div class="site-header__session">
+        @if (auth.isLoggedIn()) {
+          <span class="site-header__username">{{ auth.user()?.name }}</span>
+          <button class="btn-session btn-session--out" (click)="logout()">
+            Salir
+          </button>
+        } @else {
+          <a class="btn-session btn-session--in" routerLink="/login">
+            Ingresar
+          </a>
+        }
+      </div>
+    </div>
   </div>
 </header>

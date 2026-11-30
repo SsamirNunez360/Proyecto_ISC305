@@ -1,0 +1,202 @@
+@use 'tokens' as *;
+
+.login-page {
+  min-height: calc(100vh - 180px); // descuenta header + footer aprox.
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, $navy 0%, $navy-deep 55%, $steel 100%);
+  padding: $space-4;
+}
+
+.login-card {
+  background: $surface;
+  border-radius: $radius;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+  padding: $space-5 $space-5;
+  width: 100%;
+  max-width: 420px;
+
+  &__logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: $space-3;
+  }
+
+  &__logo {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  &__title {
+    font-family: $font-base;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: $navy-deep;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: $space-1;
+  }
+
+  &__subtitle {
+    font-family: $font-base;
+    font-size: 0.78rem;
+    color: $ink-soft;
+    text-align: center;
+    margin-bottom: $space-4;
+  }
+}
+
+// ── Alerta ────────────────────────────────────────────────────────────────────
+.alert {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  border-radius: $radius;
+  font-family: $font-base;
+  font-size: 0.85rem;
+  margin-bottom: $space-3;
+
+  &--error {
+    background: lighten($danger, 48%);
+    color: darken($danger, 10%);
+    border: 1px solid lighten($danger, 30%);
+  }
+}
+
+// ── Formulario ────────────────────────────────────────────────────────────────
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  &__label {
+    font-family: $font-base;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $ink;
+  }
+
+  &__input {
+    width: 100%;
+    padding: $space-2 $space-3;
+    border: 1.5px solid $line;
+    border-radius: $radius;
+    font-family: $font-base;
+    font-size: 0.95rem;
+    color: $ink;
+    background: $surface;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+
+    &::placeholder {
+      color: lighten($ink-soft, 15%);
+    }
+
+    &:focus {
+      border-color: $steel;
+      box-shadow: 0 0 0 3px rgba($steel, 0.15);
+    }
+  }
+
+  &__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .field__input {
+      padding-right: 44px;
+    }
+  }
+
+  &__toggle {
+    position: absolute;
+    right: $space-2;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0 $space-1;
+    color: $ink-soft;
+    line-height: 1;
+  }
+
+  &__error {
+    font-family: $font-base;
+    font-size: 0.75rem;
+    color: $danger;
+  }
+
+  &--error .field__input {
+    border-color: $danger;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($danger, 0.12);
+    }
+  }
+}
+
+// ── Botón submit ──────────────────────────────────────────────────────────────
+.btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  margin-top: $space-1;
+  padding: $space-2 $space-4;
+  background: $steel;
+  color: $surface;
+  font-family: $font-base;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: $radius;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.5px;
+
+  &:hover:not(:disabled) {
+    background: darken($steel, 8%);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+// ── Spinner ───────────────────────────────────────────────────────────────────
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+@media (max-width: 480px) {
+  .login-card {
+    padding: $space-4 $space-3;
+  }
+}

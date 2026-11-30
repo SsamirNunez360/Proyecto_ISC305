@@ -39,6 +39,30 @@
     }
   }
 
+  &__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $space-2;
+  }
+
+  &__session {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__username {
+    font-family: $font-base;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $navy-deep;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   &__center {
     display: flex;
     align-items: center;
@@ -105,6 +129,45 @@
     &__campus,
     &__career {
       font-size: 0.7rem;
+    }
+
+    &__right {
+      align-items: center;
+    }
+  }
+}
+
+// ── Botones de sesión ──────────────────────────────────────────────────────────
+.btn-session {
+  font-family: $font-base;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: $space-1 $space-3;
+  border-radius: $radius;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.1s;
+
+  &--in {
+    background: $steel;
+    color: $surface;
+
+    &:hover {
+      background: darken($steel, 8%);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+  }
+
+  &--out {
+    background: transparent;
+    color: $steel;
+    border: 1.5px solid $steel;
+
+    &:hover {
+      background: rgba($steel, 0.08);
     }
   }
 }
